@@ -1,0 +1,64 @@
+{
+  "schema_version": "agent-proof-packet.v1",
+  "title": "Deploy workflow change",
+  "verdict": "complete",
+  "changed_files": [
+    {
+      "path": ".github/workflows/deploy.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "migrations/20260602_add_users.sql",
+      "status": "added",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "src/auth.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "agent-scope-guard",
+      "status": "pass",
+      "detail": "Declared task scope matched all changed files."
+    },
+    {
+      "name": "agent-secret-sentinel",
+      "status": "pass",
+      "detail": "No private keys, tokens, or high-entropy values were found."
+    },
+    {
+      "name": "runbook-drift-check",
+      "status": "pass",
+      "detail": "Workflow references stayed aligned with documented commands."
+    },
+    {
+      "name": "agent-rollback-plan",
+      "status": "pass",
+      "detail": "Rollback steps and post-rollback checks were recorded."
+    },
+    {
+      "name": "diff-to-eval",
+      "status": "pass",
+      "detail": "A reusable eval case was generated from the risky diff."
+    },
+    {
+      "name": "agent-closeout-check",
+      "status": "pass",
+      "detail": "Closeout evidence names changed files and exact verification."
+    },
+    {
+      "name": "verify-by-change",
+      "status": "pass",
+      "detail": "Change-aware verification was selected for the workflow and migration paths."
+    }
+  ],
+  "missing_evidence": [],
+  "open_questions": []
+}

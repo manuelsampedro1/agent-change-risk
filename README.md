@@ -10,6 +10,7 @@ One agent change might need only tests. Another needs scope checking, secret sca
 - Risk tags such as `security`, `ci`, `database`, `release`, `documentation`, and `tests`.
 - Risk level: `low`, `medium`, or `high`.
 - Required gates for the change type.
+- Optional proof-packet audit and gate-evidence mapping.
 - Reviewer questions.
 
 The tool is dependency-free and local-first. It does not replace code review; it decides which review gates are worth running.
@@ -33,7 +34,10 @@ PYTHONPATH=src python3 -m agent_change_risk examples/sample.diff --title "Deploy
 agent-change-risk examples/sample.diff --title "Deploy workflow change"
 git diff -- . | agent-change-risk - --title "Current diff"
 agent-change-risk examples/sample.diff --title "Deploy workflow change" --format json
+agent-change-risk examples/sample.diff --title "Deploy workflow change" --proof-packet examples/proof-packet.json
 ```
+
+Use `--proof-packet` when a run already produced an `agent-proof-packet.v1` JSON artifact. The packet must be complete, include passing checks, have no missing evidence, and match the exact changed files in the diff. Packet checks can show which required gates already have evidence, but they do not lower the risk level or remove the need for review.
 
 ## Example Output
 
